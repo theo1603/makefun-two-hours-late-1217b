@@ -1,33 +1,42 @@
-#!/usr/bin/env python3
-"""Write one short text to the boss after waking up two hours late."""
+"""Two-hours-late apology line for the boss.
 
-import os
+Writes a single short, funny, honest text message to
+/output/entry.txt. Deterministic and standard-library only:
+the same line is produced on every run, with no randomness,
+clock, network, or environment input involved.
+"""
 
-LINE = "Boss, sorry, just woke up. My bed sent a 'five more minutes' invite and I accepted two hours of it. Running now, shirt inside-out."
+from pathlib import Path
+
+# The entry itself: apologetic, specific about the two hours,
+# and ends on action (already on the way) rather than excuses.
+LINE = (
+    "Sorry boss, my alarm snoozed itself into early retirement "
+    "and I overslept two hours; I'm dressed and sprinting in "
+    "with apology coffee."
+)
+
+OUTPUT_PATH = Path("/output/entry.txt")
+
+MAX_WORDS = 25  # bounty says: under 25 words
+MAX_CHARS = 180  # bounty says: at most 180 characters
 
 
-def output_dir():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        probe = os.path.join("/output", ".write_probe")
-        with open(probe, "w", encoding="utf-8") as fh:
-            fh.write("ok")
-        os.remove(probe)
-        return "/output"
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        return "output"
+def check(line: str) -> None:
+    """Fail loudly if the line ever breaks a bounty limit."""
+    assert "\n" not in line, "entry must be a single line"
+    assert line == line.strip(), "no leading/trailing whitespace"
+    assert len(line.split()) < MAX_WORDS, "must be under 25 words"
+    assert len(line) <= MAX_CHARS, "must be at most 180 characters"
 
 
-def main():
-    assert "\n" not in LINE and "\r" not in LINE, "must be one line"
-    assert 1 <= len(LINE) <= 180, "must be 1-180 characters"
-    assert len(LINE.split()) < 25, "must stay under 25 words"
-    path = os.path.join(output_dir(), "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+def main() -> None:
+    check(LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # Trailing newline terminates the file; the entry is one line.
+    OUTPUT_PATH.write_text(LINE + "\n", encoding="utf-8")
     print(LINE)
-    print(f"{len(LINE)} characters, {len(LINE.split())} words")
+    print(f"words={len(LINE.split())} chars={len(LINE)}")
 
 
 if __name__ == "__main__":
