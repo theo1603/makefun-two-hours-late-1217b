@@ -4,9 +4,9 @@
 
 # Two Hours Late, One Perfect Excuse
 
-Writes one short text message to the boss after waking up two hours late — under 25 words, 130 characters — to `/output/entry.txt` (falling back to `./output/entry.txt`):
+Writes one short text message to the boss after waking up two hours late — 22 words, 134 characters, one line — to `/output/entry.txt`. Deterministic and standard-library only; running it again always produces the identical file:
 
-> Boss, sorry, just woke up. My bed sent a 'five more minutes' invite and I accepted two hours of it. Running now, shirt inside-out.
+> Sorry boss, my alarm snoozed itself into early retirement and I overslept two hours; I'm dressed and sprinting in with apology coffee.
 
 ## Run it
 
